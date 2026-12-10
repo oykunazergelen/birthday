@@ -244,15 +244,17 @@
         baristaNextStep: 1,
         vorfahrtHelpUnlocked: false,
         hazabelleClicks: 0,
-        sebClicks: 0
+        sebClicks: 0,
+        foundHazabelleEgg: false,
+        foundSebEgg: false
     };
 
     const mcdMessages = [
         "Stopp #1: Ein kurzer Kaffee geht immer. Frisch gestärkt geht's weiter im LKW!",
-        "Stopp #2: Ein kleiner Snack für die Nerven – LKW fahren macht schließlich hungrig.",
+        "Stopp #2: Ein kleiner Snack für die Nerven – LKW-Fahren macht schließlich hungrig.",
         "Stopp #3: Schon wieder ein goldenes M... Zufall? Du nimmst vorsichtshalber noch Pommes mit.",
         "Stopp #4: Langsam kennt dich die ganze Autobahn-Crew beim Vornamen. Aber ein Milchshake passt noch rein!",
-        "Stopp #5: Uff, der 5. Stopp war definitiv einer zu viel... Aber immerhin bist du jetzt da!"
+        "Stopp #5: Uff, der 5. Burger war definitiv einer zu viel... Du glaubst kurz, du halluzinierst – stand da gerade ernsthaft Eddie James mitten im McDonald's und hat A-cappella gesungen?! Aber immerhin bist du jetzt da!"
     ];
 
     function setHeader(text, withSebOS = true) {
@@ -284,10 +286,21 @@
         }
     }
 
+    function getFoundEggsCount() {
+        return (gameState.foundHazabelleEgg ? 1 : 0) + (gameState.foundSebEgg ? 1 : 0);
+    }
+
+    function updateEggCounter() {
+        const el = document.getElementById('egg-count');
+        if (el) el.innerText = getFoundEggsCount();
+    }
+
     function clickHazabelleEgg() {
         gameState.hazabelleClicks++;
         if (gameState.hazabelleClicks >= 5) {
             gameState.hazabelleClicks = 0;
+            gameState.foundHazabelleEgg = true;
+            updateEggCounter();
             rainEmojis(['✨', '💖', '💗', '🩷', '✨', '💕']);
         }
     }
@@ -296,6 +309,8 @@
         gameState.sebClicks++;
         if (gameState.sebClicks >= 5) {
             gameState.sebClicks = 0;
+            gameState.foundSebEgg = true;
+            updateEggCounter();
             rainEmojis(['🐟', '🍕', '🐠', '🍕', '🐟', '🍕']);
         }
     }
@@ -410,7 +425,7 @@
             <div>
                 <p class="story-text">Kaum geht die Haustür auf, stürmt dir ein völlig panischer Avi entgegen:</p>
                 <div class="highlight-box">
-                    <p class="story-text" style="margin-bottom:0;">„Seb, gut dass du da bist!! Wir können Dr. Hazabelle nicht finden! Mama und Papa suchen sie schon überall. Kannst du uns helfen?“</p>
+                    <p class="story-text" style="margin-bottom:0;">„Seb, gut, dass du da bist!! Wir können Dr. Hazabelle nicht finden! Mama und Papa suchen sie schon überall. Kannst du uns helfen?“</p>
                 </div>
             </div>
             <div>
@@ -449,7 +464,7 @@
                 <p class="story-text">Du kommst bei der Fahrschule Walz an. Direkt vor der Tür steht dein alter Freund Benni.</p>
                 <p class="story-text">Du fragst ihn grinsend, ob er hier zufällig diese <strong>hübsche, süße, brillante</strong> junge Frau gesehen hat.</p>
                 <div class="highlight-box">
-                    <p class="story-text" style="margin-bottom:0;">Benni lacht: „Ja! Sie hat mir unzählige Fragen über unsere gemeinsamen Ranger-Abenteuer gestellt. Als ich von dem einen Mal erzählt habe, als wir zusammen in einer Höhle waren, hat sie plötzlich das Auto angehalten, meinte sie hat eine Idee und ist losgedüst. Ich hab noch gesehen, wie sie nach den nächsten Höhlen hier in der Gegend gegoogelt hat!“</p>
+                    <p class="story-text" style="margin-bottom:0;">Benni lacht: „Ja! Sie hat mir unzählige Fragen über unsere gemeinsamen Ranger-Abenteuer gestellt. Als ich von dem einen Mal erzählt habe, als wir zusammen in einer Höhle waren, hat sie plötzlich das Auto angehalten, meinte, sie hat eine Idee, und ist losgedüst. Ich hab noch gesehen, wie sie nach den nächsten Höhlen hier in der Gegend gegoogelt hat!“</p>
                 </div>
             </div>
             <div>
@@ -478,7 +493,7 @@
 
     function wrongVorfahrt() {
         if (gameState.vorfahrtHelpUnlocked) {
-            showModal("Falsch! Klick auf den freigeschalteten Spezial-Button darunter");
+            showModal("Falsch! Klick auf den freigeschalteten Spezial-Button darunter!");
             return;
         }
         showModal("FALSCH! ❌<br><br>Brauchst du Hilfe? Sobald du Tipps brauchst, kostet dich das was... 😉", `
@@ -648,12 +663,12 @@
                 <div class="notification-card">
                     <p class="story-text" style="color:#ffaa00; margin-bottom:10px;">⚠️ NEUER LOGIN ERKANNT</p>
                     <p class="story-text" style="margin-bottom:8px;">Account: <strong>Dr. Hazabelle</strong></p>
-                    <p class="story-text" style="margin-bottom:0;">Standort: <strong> Casa Reuss</strong></p>
+                    <p class="story-text" style="margin-bottom:0;">Standort: <strong>Casa Reuss</strong></p>
                 </div>
-                <p class="story-text">Sie ist wieder zurück zu Hause! </p>
+                <p class="story-text">Sie ist wieder zu Hause!</p>
             </div>
             <div>
-                <button class="btn" onclick="renderChapter5()">🚛 Sofort zurück zum Casa Reuss!</button>
+                <button class="btn" onclick="renderChapter5()">🚛 Sofort zurück zur Casa Reuss!</button>
             </div>
         `;
     }
@@ -663,7 +678,7 @@
         setHeader("KAPITEL 5: FINALE");
         document.getElementById('content').innerHTML = `
             <div style="text-align: center; margin-top: 20px;">
-                <p class="story-text">Du bretterst mit dem LKW zurück zum Reussens. Alle Lichter im Haus sind komplett dunkel.</p>
+                <p class="story-text">Du bretterst mit dem LKW zurück zu Reussens. Alle Lichter im Haus sind komplett dunkel.</p>
                 <p class="story-text">Vorsichtig drückst du die Haustür auf...</p>
             </div>
             <div>
@@ -676,21 +691,22 @@
         setHeader("🎉🎂", false);
         document.getElementById('content').innerHTML = `
             <div style="text-align: center;">
-                <p class="story-text" style="color: #ff77a9; font-size: 13px;">SURPRISE! </p>
+                <p class="story-text" style="color: #ff77a9; font-size: 13px;">SURPRISE!</p>
                 <p class="story-text">Plötzlich geht das Licht an und alle springen aus ihrem Versteck: die ganze Reuss-Familie, Chris, Benni, Michi (im Angler-Kostüm) und Dr. Hazabelle!</p>
                 <p class="story-text">Sie hält stolz eine Geburtstagstorte in den Händen und winkt grinsend:</p>
                 <div class="highlight-box" style="text-align: left;">
-                    <p class="story-text" style="font-style: italic; color: #fff; margin-bottom: 0;">„Wir mussten dich schließlich irgendwie ablenken!“</p>
+                    <p class="story-text" style="font-style: italic; color: #fff; margin-bottom: 0;">„Wir mussten dich schließlich irgendwie ablenken, Seb! Willkommen zu deiner Geburtstags-Nachfeier!“</p>
                 </div>
                 <p class="story-text" style="font-size: 8px; color: #bbb; margin-top: 10px; line-height: 2.2;">
                     🏆 Mission erfüllt!<br>
                     • LKW-Prüfung bestanden<br>
                     • 5x McDonald's überlebt<br>
-                    • #HeroRescuesThePrincess Award freigeschaltet
+                    • #HeroRescuesThePrincess Award freigeschaltet<br>
+                    • <span id="egg-count">${getFoundEggsCount()}</span>/2 Easter Eggs gefunden
                 </p>
             </div>
             <div>
-                <button class="btn" onclick="renderBirthdayMessage()"> Award abholen</button>
+                <button class="btn" onclick="renderBirthdayMessage()">👑 Award abholen</button>
             </div>
         `;
     }
@@ -700,14 +716,14 @@
         setHeader("🏆 #HeroRescuesThePrincess Award", false);
         document.getElementById('content').innerHTML = `
             <div>
-                <p class="story-text" style="color:#ff77a9; text-align:center;">Alles Gute zum Geburtstag! </p>
+                <p class="story-text" style="color:#ff77a9; text-align:center;">Alles Gute zum Geburtstag!</p>
                 <div class="letter-box">
                     <p class="letter-text">Lieber Seb,</p>
-                    <p class="letter-text">you are the hero of the day! Alles, alles Gute zum Geburtstag! ❤️🥳</p>
-                    <p class="letter-text">Du bist ein richtig toller, cooler und schlauer Mann Gottes, und ich freue mich sehr, dich kennengelernt zu haben.</p>
-                    <p class="letter-text">Für dein neues Lebensjahr wünsche ich dir Gottes fetten Segen, Wunder über Wunder, Ruhe, Gesundheit, gute Leute um dich herum, immer genug Zeit für deine eigenen Projekte und natürlich viele starke Partien!</p>
-                    <p class="letter-text">Feier schön und lass es dir richtig gut gehen!</p>
-                    <p class="letter-text" style="margin-bottom:0;">Liebe Grüße,<br>(Dr.) Hazabelle</p>
+                    <p class="letter-text">du bist heute der Held des Tages! Alles, alles Gute zum Geburtstag! ❤️🥳</p>
+                    <p class="letter-text">Du bist ein richtig toller, cooler und schlauer Mann Gottes, und ich bin wirklich froh, dich kennengelernt zu haben.</p>
+                    <p class="letter-text">Für dein neues Lebensjahr wünsche ich dir Gottes fetten Segen, Wunder über Wunder, ganz viel Freude, Ruhe, Gesundheit, gute Menschen um dich herum, immer genug Zeit für deine eigenen Projekte und natürlich viele starke Partien!</p>
+                    <p class="letter-text">Feier schön, lass dich feiern und lass es dir richtig gut gehen!</p>
+                    <p class="letter-text" style="margin-bottom:0;">Ganz liebe Grüße,<br>Hazabelle</p>
                 </div>
             </div>
         `;
